@@ -8,8 +8,8 @@ services:
       - 3306:3306
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: replica
-    command: --server-id=1 --log-bin=mysql-bin --binlog-do-db=replica
+      MYSQL_DATABASE: informacion
+    command: --server-id=1 --log-bin=mysql-bin --binlog-do-db=informacion
     volumes:
       - primario_data:/var/lib/mysql
   mysql_secundario:
@@ -19,8 +19,8 @@ services:
       - 3307:3306
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: replica
-    command: --server-id=2 --log-bin=mysql-bin --binlog-do-db=replica --relay-log=secundario-relay-bin
+      MYSQL_DATABASE: informacion
+    command: --server-id=2 --log-bin=mysql-bin --binlog-do-db=informacion --relay-log=secundario-relay-bin
     volumes:
       - secundario_data:/var/lib/mysql
   phpmyadmin:
@@ -32,14 +32,14 @@ services:
       PMA_HOSTS: "mysql_primario,mysql_secundario"
       PMA_ARBITRARY: 1
   web1:
-    container_name: servidorWeb1
+    container_name: aplicacionWeb1
     build:
       context: ./Servidor1
       dockerfile: Dockerfile
     ports:
       - 8081:5000
   web2:
-    container_name: servidorWeb2
+    container_name: alpicacionWeb2
     build:
       context: ./Servidor2
       dockerfile: Dockerfile

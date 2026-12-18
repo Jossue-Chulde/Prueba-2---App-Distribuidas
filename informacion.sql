@@ -7,6 +7,10 @@
 -- Versión del servidor: 8.0.46
 -- Versión de PHP: 8.3.31
 
+-- Crear base de datos
+CREATE DATABASE IF NOT EXISTS informacion;
+USE informacion;
+
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -38,3 +42,9 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+-- Insertar registros de ejemplo
+INSERT INTO informacion (nombre, correo, formacion, experiencia) VALUES
+('Alex', 'alex@gmail.com', 'Ing.Electronico', '10 años'),
+('Maria', 'maria@gmail.com', 'Ing.Contabilidad', '8 años'),
+('Mike', 'mike@gmail.com', 'Ing.Software', '5 años');
